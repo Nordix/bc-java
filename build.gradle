@@ -58,6 +58,10 @@ ext {
 // this needs to go here, otherwise it can't find config
 apply plugin: 'io.spring.nohttp'
 
+checkstyle {
+    toolVersion = '14.0.0'
+}
+
 configure(allprojects.findAll {it.name != 'bom'}) {
     apply plugin: 'java'
     apply plugin: 'idea'
@@ -262,13 +266,13 @@ configure(subprojects.findAll {it.name != 'bom'}) {
 
     dependencies {
         checkstyle files("$rootDir/config/checkstyle/lib/methodchecker-1.0.0.jar")
-        checkstyle 'com.puppycrawl.tools:checkstyle:9.0'
+        checkstyle 'com.puppycrawl.tools:checkstyle:14.0.0'
         errorprone "com.google.errorprone:error_prone_core:2.43.0"
     }
 
     checkstyle {
         configFile = file("$rootDir/config/checkstyle/checkstyle.xml");
-        toolVersion = '9.0'; // your choice here
+        toolVersion = '14.0.0';
         sourceSets = [project.sourceSets.main]
     }
 
